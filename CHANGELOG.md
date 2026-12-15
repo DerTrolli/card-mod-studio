@@ -5,6 +5,29 @@ All notable changes to Card-Mod Studio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] — 2026-12-15
+
+### Fixed
+
+- **A false warning in the browser console.** Every time a card dialog
+  closed, the console said "Could not find ha-button[slot=secondaryAction]
+  … Style button will not appear", 4 to 6 times in an editing session,
+  although the Style button worked. A closed dialog renders nothing, and the
+  Studio took that for a missing footer. Now a closed dialog is left alone,
+  and if the footer really is missing from an open dialog (a Home Assistant
+  change), the warning appears once per page instead of on every re-render.
+  Found in the 1.0.0 release run.
+
+### Verified
+
+On Home Assistant 2026.11.0 with card-mod 4.2.1 and with UIX 9.0.0: three
+rounds of opening, styling and closing card dialogs log no warning, and the
+Style button opens the Studio every time. The test rig's Bubble Card check no
+longer fails a page load where the style engine waits for Home Assistant's
+theme setting after the Studio's repair ran (the engine's known limitation
+from 1.0.0, not the Studio; a save on such a page is repeated). Unit tests,
+typecheck and build pass.
+
 ## [1.1.0] — 2026-12-15
 
 ### Added
@@ -2264,6 +2287,7 @@ documentation. No new features.
 Earlier version history (Phases 1–6) is documented in
 [`README.md`](README.md#implementation-status) and the files under `docs/`.
 
+[1.1.1]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.1.1
 [1.1.0]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.1.0
 [1.0.0]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.0.0
 [1.0.0-beta.2]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.0.0-beta.2

@@ -2,7 +2,7 @@
 
 *Formerly Card-Mod Studio (renamed in v1.0.0-beta.2, issue #40).*
 
-**Last updated:** 2026-12-15 · **Current version:** v1.1.0 (2026-12-15) — card-mod or UIX missing: install links in the panel and a Repairs entry through the integration (issue #44); see "Recently shipped (v1.1.0)" · **Previous:** v1.0.0 (2026-11-22) — the first stable release: text states in every value condition and "A value matches" for Background and grayscale (issue #42), and the panel in Home Assistant's own look — tabs Style / Presets / Palette / Settings, Material icons, a one-line summary on every closed module (styled cards open with their modules closed), "Apply when" for every condition, Advanced CSS always last; see "Recently shipped (v1.0.0)" · **Pre-releases that led up to it:** v1.0.0-beta.2 (2026-11-19) — Square corners, five more controls, "Let this module take over", the Studio in the Section configuration dialog, a pinned preview on phones, Threshold text rules (#41), the new name Card Style Studio (#40); v1.0.0-beta.1 (2026-11-18) — 22 languages, the optional integration, `conditional` / `entity-filter` cards, nested containers, tile Features, My Presets with copy/paste · **Previous stable:** v0.11.0 (2026-11-12) — "Reach": Mushroom and Bubble Card support (beta), Font → Number size, and the read-back fixes. Open GitHub issues: #44, done in 1.1.0 (reply drafted); #40–#42 done in 1.0. Plan of this cycle: [`docs/V1.0_FINAL_PLAN.md`](V1.0_FINAL_PLAN.md) (and [`docs/V1.0_PLAN.md`](V1.0_PLAN.md) for the betas). Plans of finished cycles (historical): [`docs/V0.11_PLAN.md`](V0.11_PLAN.md), [`docs/V0.10_PLAN.md`](V0.10_PLAN.md)
+**Last updated:** 2026-12-15 · **Current version:** v1.1.1 (2026-12-15) — no more false "Could not find ha-button" console warning when a card dialog closes; see "Recently shipped (v1.1.1)" · **Previous:** v1.1.0 (2026-12-15) — card-mod or UIX missing: install links in the panel and a Repairs entry through the integration (issue #44); see "Recently shipped (v1.1.0)" · **Previous:** v1.0.0 (2026-11-22) — the first stable release: text states in every value condition and "A value matches" for Background and grayscale (issue #42), and the panel in Home Assistant's own look — tabs Style / Presets / Palette / Settings, Material icons, a one-line summary on every closed module (styled cards open with their modules closed), "Apply when" for every condition, Advanced CSS always last; see "Recently shipped (v1.0.0)" · **Pre-releases that led up to it:** v1.0.0-beta.2 (2026-11-19) — Square corners, five more controls, "Let this module take over", the Studio in the Section configuration dialog, a pinned preview on phones, Threshold text rules (#41), the new name Card Style Studio (#40); v1.0.0-beta.1 (2026-11-18) — 22 languages, the optional integration, `conditional` / `entity-filter` cards, nested containers, tile Features, My Presets with copy/paste · **Previous stable:** v0.11.0 (2026-11-12) — "Reach": Mushroom and Bubble Card support (beta), Font → Number size, and the read-back fixes. Open GitHub issues: #44, done in 1.1.0 (reply drafted); #40–#42 done in 1.0. Plan of this cycle: [`docs/V1.0_FINAL_PLAN.md`](V1.0_FINAL_PLAN.md) (and [`docs/V1.0_PLAN.md`](V1.0_PLAN.md) for the betas). Plans of finished cycles (historical): [`docs/V0.11_PLAN.md`](V0.11_PLAN.md), [`docs/V0.10_PLAN.md`](V0.10_PLAN.md)
 
 Phases 1–7 are complete (scaffold → parser → visual modules → config
 integration → card-type awareness → 2-column layout + presets → entities per-row
@@ -147,6 +147,19 @@ live on HA 2026.10.4 with card-mod 4.2.1 and UIX 8.4.0.
   and area cards, and Accent Color on calendar and history-graph cards.
 - **Controls that do nothing are hidden:** Font's text-size slider on cards
   that size their own text.
+
+## Recently shipped (v1.1.1) — 2026-12-15
+
+- **The false footer warning.** `injectButton` (`src/editor/cms-injector.ts`)
+  runs after every `updated` of the card dialog, also when it closes and
+  renders nothing (an empty shadow root): that logged "Could not find
+  ha-button[slot=secondaryAction]" once per closed dialog. An empty dialog is
+  now skipped, and a real miss is logged once per page
+  (`test/injector-footer-warning.test.ts`; live: 0 warnings in three
+  open/style/close rounds on both rigs).
+- **Bubble check, harness only.** `bubble_heal_check.mjs` counts the engine's
+  theme wait apart also on a load where the repair ran, and repeats a save
+  on such a page (at most twice) instead of failing.
 
 ## Recently shipped (v1.1.0) — 2026-12-15
 

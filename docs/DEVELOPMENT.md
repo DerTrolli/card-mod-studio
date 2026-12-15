@@ -605,7 +605,9 @@ its first run:
 
 This is an internal HA element name. If HA renames it:
 1. The warning `Could not find ha-button[slot=secondaryAction]` will appear
-   in the console
+   in the console (once per page, when a card dialog opens; a closed dialog
+   renders nothing and is skipped — before 1.1.1 that gave a false warning
+   on every close)
 2. Update the constant `HA_DIALOG_ELEMENT` in `src/utils/dom-helpers.ts`
 3. Update the `SECONDARY_ACTION_SELECTOR` and panel-host lookup in
    `src/editor/cms-injector.ts`

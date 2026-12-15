@@ -234,7 +234,15 @@ export function closeStudioOnModeSwitch(
 // Button injection — inserts cms-tab-button next to the existing Cancel button
 // ---------------------------------------------------------------------------
 
-function injectButton(dialog: HuiDialogEditCard): void {
+let warnedNoFooter = false;
+
+/** Test helper. */
+export function resetInjectorWarningForTests(): void {
+  warnedNoFooter = false;
+}
+
+/** Exported for tests. */
+export function injectButton(dialog: HuiDialogEditCard): void {
   const root = dialog.shadowRoot;
   if (!root) return;
 
@@ -248,6 +256,14 @@ function injectButton(dialog: HuiDialogEditCard): void {
   const existingButton = root.querySelector(SECONDARY_ACTION_SELECTOR);
 
   if (!existingButton) {
+    // A closed dialog renders nothing: after Cancel / Save its shadow root is
+    // empty and `updated` still runs. Not a missing footer (this was the false
+    // warning, once per closed dialog, up to 1.1.0).
+    if (root.children.length === 0) return;
+    // Really missing while the dialog shows something (a Home Assistant
+    // change): say so once per page, not on every re-render.
+    if (warnedNoFooter) return;
+    warnedNoFooter = true;
     // Log exactly what IS in the shadow root so the developer can debug.
     const children = Array.from(root.children).map(
       (el) =>
