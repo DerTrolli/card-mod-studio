@@ -49,7 +49,7 @@ if (window.cardModStudio) {
   const uixPresent = isUixInstalled();
   if (!cardModPresent && !uixPresent) {
     console.warn(
-      '[Card Style Studio] Neither card-mod nor UIX is detected. ' +
+      '[Card Style Studio] Neither card-mod nor UIX is detected yet. ' +
         'Install one of them first (via the Marketplace on HA 2026.11+, or HACS on older versions). ' +
         'The style editor UI will still open, but generated YAML will not apply until one is present.',
     );

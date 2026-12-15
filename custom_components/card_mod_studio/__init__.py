@@ -98,11 +98,19 @@ def _loaded(hass: HomeAssistant) -> bool:
     return any(e.state is ConfigEntryState.LOADED for e in hass.config_entries.async_entries(DOMAIN))
 
 
+#: hass.data key: a browser found card-mod or UIX since Home Assistant started.
+ENGINE_SEEN = f"{DOMAIN}_engine_seen"
+
+
 def set_engine_found(hass: HomeAssistant, found: bool) -> None:
     """Raise the "no card-mod or UIX" Repairs issue, or clear it."""
+    if found:
+        hass.data[ENGINE_SEEN] = True
     # UIX has a server side: when it is loaded, an engine is there whatever
-    # a browser says.
-    if found or "uix" in hass.config.components or not _loaded(hass):
+    # a browser says. And once any browser found one, a later "missing" from
+    # another (a failed download, an old cached page on a wall tablet) does
+    # not raise the issue again until Home Assistant restarts.
+    if hass.data.get(ENGINE_SEEN) or "uix" in hass.config.components or not _loaded(hass):
         ir.async_delete_issue(hass, DOMAIN, ISSUE_NO_ENGINE)
         return
     ir.async_create_issue(
@@ -110,7 +118,8 @@ def set_engine_found(hass: HomeAssistant, found: bool) -> None:
         DOMAIN,
         ISSUE_NO_ENGINE,
         is_fixable=False,
-        # Not kept over a restart: the next page load reports again.
+        # Not kept over a restart: open pages report again when they
+        # reconnect, new ones when they load.
         is_persistent=False,
         severity=ir.IssueSeverity.WARNING,
         translation_key=ISSUE_NO_ENGINE,
@@ -156,5 +165,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Open Studios fall back to their own defaults; the Repairs issue goes."""
     ir.async_delete_issue(hass, DOMAIN, ISSUE_NO_ENGINE)
+    hass.data.pop(ENGINE_SEEN, None)
     hass.bus.async_fire(EVENT_UPDATED)
     return True

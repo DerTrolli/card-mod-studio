@@ -19,6 +19,13 @@ A change applies at once to every open Studio, without a reload. The
 options dialog is translated into the same 22 languages and follows the
 administrator's Home Assistant language.
 
+Since 1.1.0 it also raises a **Repairs** entry (Settings → System → Repairs)
+when neither card-mod nor UIX is installed: "Card Style Studio needs
+card-mod or UIX", with links to install either one. An administrator's
+browser reports what it found about 20 seconds after a dashboard loads (only
+the browser can tell whether card-mod loaded), and the entry clears itself
+as soon as a browser finds one. With UIX loaded it never appears.
+
 The integration keeps no entities and no data besides these options, and
 can be removed at any time (the Studio then goes back to its own defaults).
 

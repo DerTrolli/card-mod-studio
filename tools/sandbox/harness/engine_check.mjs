@@ -63,10 +63,29 @@ try {
   const entries = await ws({ type: 'config_entries/get', domain: 'card_mod_studio' });
   if (!entries.length) throw new Error('the integration has no entry on this rig: run integration_check.mjs (KEEP) or add it first');
 
-  // Start clean: a previous run (or a hand test) may have left the issue raised.
-  await ws({ type: 'card_mod_studio/engine_status', found: true });
+  // A "found" report wins until Home Assistant restarts or the entry reloads
+  // (a later "missing" from another browser is ignored): reload the entry to
+  // start a step from nothing.
+  const reloadEntry = async () => {
+    const [e] = await ws({ type: 'config_entries/get', domain: 'card_mod_studio' });
+    await D.haFetch(h, 'POST', `/api/config/config_entries/entry/${e.entry_id}/reload`);
+    await wait(1500);
+  };
+  await reloadEntry();
 
-  await step('with the engine: a raised issue is cleared by the page\'s report', async () => {
+  if (RIG === 'uix') await step('UIX loaded on the server: even a "missing" report raises nothing; the page reports "found"', async () => {
+    await ws({ type: 'card_mod_studio/engine_status', found: false });
+    need(!(await issue()), 'issue raised although UIX is loaded');
+    const frames = [];
+    page.on('websocket', (s) => s.on('framesent', (f) => { if (String(f.payload).includes('engine_status')) frames.push(String(f.payload)); }));
+    await page.goto(`${ha}/${URLPATH}/0`, { waitUntil: 'domcontentloaded' });
+    await wait(SETTLE + 5000);
+    need(!(await issue()), 'issue raised');
+    need(frames.length === 1 && frames[0].includes('"found":true'), JSON.stringify(frames));
+    return frames[0];
+  });
+
+  if (RIG !== 'uix') await step('with the engine: a raised issue is cleared by the page\'s report', async () => {
     await ws({ type: 'card_mod_studio/engine_status', found: false });
     need(await issue(), 'fixture: issue not raised');
     await page.goto(`${ha}/${URLPATH}/0`, { waitUntil: 'domcontentloaded' });
@@ -76,6 +95,7 @@ try {
 
   if (RIG === 'cm') {
     await step('without card-mod: no report before the wait, the issue after it', async () => {
+      await reloadEntry(); // forget the step before's "found"
       await blockCardMod();
       const t0 = Date.now();
       await page.goto(`${ha}/${URLPATH}/0`, { waitUntil: 'domcontentloaded' });
@@ -136,7 +156,9 @@ try {
     });
 
     await step('late card-mod from a fresh load (5 s after the page): only a "found" report', async () => {
+      await reloadEntry();
       await ws({ type: 'card_mod_studio/engine_status', found: false });
+      need(await issue(), 'fixture: issue not raised');
       await blockCardMod();
       const frames = [];
       page.on('websocket', (s) => s.on('framesent', (f) => { if (String(f.payload).includes('engine_status')) frames.push(String(f.payload)); }));
@@ -177,6 +199,12 @@ try {
         myLink('owner=Lint-Free-Technology&repository=uix&category=integration', 'uix'));
     }
   }
+
+  if (RIG === 'cm') await step('after a "found", a "missing" from another browser raises nothing', async () => {
+    await ws({ type: 'card_mod_studio/engine_status', found: true });
+    await ws({ type: 'card_mod_studio/engine_status', found: false });
+    need(!(await issue()), 'issue raised');
+  });
 
   await step('no console errors from the Studio', async () => {
     const mine = h.errors.filter((e) => /card.style.studio|card-mod-studio|engine_status/i.test(e));

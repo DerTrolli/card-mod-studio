@@ -15,7 +15,9 @@
  * Only the browser can tell: card-mod has no server side, and it can be
  * loaded as a dashboard resource, from `frontend: extra_module_url` or from a
  * YAML dashboard's resources. A "missing" report is only sent after a long
- * wait with no engine defined; a "found" report is sent the moment one is.
+ * wait with no engine defined, from a page that loaded a dashboard; a "found"
+ * report is sent the moment one is. The integration lets a "found" win over a
+ * later "missing" from another browser until Home Assistant restarts.
  */
 import { isCardModInstalled, isUixInstalled } from './dom-helpers.js';
 
@@ -37,7 +39,10 @@ const INTEGRATION = 'card_mod_studio';
 const REPORT = `${INTEGRATION}/engine_status`;
 
 interface HassLike {
-  connection?: { sendMessagePromise(msg: Record<string, unknown>): Promise<unknown> };
+  connection?: {
+    sendMessagePromise(msg: Record<string, unknown>): Promise<unknown>;
+    addEventListener?(event: 'ready', cb: () => void): void;
+  };
   config?: { components?: string[] };
   user?: { is_admin?: boolean };
 }
@@ -56,7 +61,7 @@ export function engineFound(hass?: HassLike): boolean {
 
 /** The page's hass object (the Studio's entry point has none of its own). */
 function pageHass(): HassLike | undefined {
-  return (document.querySelector('home-assistant') as (Element & { hass?: HassLike }) | null)?.hass;
+  return document.querySelector<Element & { hass?: HassLike }>('home-assistant')?.hass;
 }
 
 const sleep = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
@@ -79,6 +84,8 @@ export async function reportEngine(hass: HassLike | undefined, found: boolean): 
 }
 
 let started = false;
+/** What this page last reported (re-sent when the connection comes back). */
+let lastReport: boolean | undefined;
 
 /**
  * Starts the check. Called once from the entry point; idempotent.
@@ -90,26 +97,57 @@ export function startEngineReport(getHass: () => HassLike | undefined = pageHass
   return run(getHass, settleMs);
 }
 
+/** A dashboard has loaded on this page, and with it the dashboard resources
+ *  (card-mod among them, when it is one). */
+const dashboardLoaded = () => customElements.get('hui-root') !== undefined;
+
+async function send(getHass: () => HassLike | undefined, found: boolean): Promise<void> {
+  lastReport = found;
+  await reportEngine(getHass(), found);
+}
+
+/** hass with the user and the component list (they arrive with the first
+ *  connection; on a slow start give it a little longer). */
+async function waitForHass(getHass: () => HassLike | undefined): Promise<void> {
+  for (let i = 0; i < 30; i++) {
+    const hass = getHass();
+    if (hass?.user && hass.config?.components) return;
+    await sleep(1000);
+  }
+}
+
+/** After Home Assistant restarts the issue is gone (it isn't kept over a
+ *  restart) and the page doesn't reload: say it again on reconnect. */
+function resendOnReconnect(getHass: () => HassLike | undefined): void {
+  getHass()?.connection?.addEventListener?.('ready', () => {
+    if (lastReport !== undefined) void reportEngine(getHass(), lastReport);
+  });
+}
+
 async function run(getHass: () => HassLike | undefined, settleMs: number): Promise<void> {
   const defined = whenEngineDefined().then(() => true);
-  const first = await Promise.race([defined, sleep(settleMs).then(() => false)]);
-  // hass usually exists long before; on a slow start, give it a little longer.
-  let hass = getHass();
-  for (let i = 0; !hass && i < 30; i++) {
-    await sleep(1000);
-    hass = getHass();
+  let found = await Promise.race([defined, sleep(settleMs).then(() => false)]);
+  // "Missing" only counts on a page that loaded a dashboard: the Studio
+  // loaded some other way on a settings page proves nothing about card-mod
+  // as a dashboard resource. Wait for a dashboard, then for its resources.
+  while (!found && !dashboardLoaded()) {
+    found = await Promise.race([defined, customElements.whenDefined('hui-root').then(() => false)]);
+    if (!found) found = await Promise.race([defined, sleep(settleMs).then(() => false)]);
   }
-  if (first || engineFound(hass)) {
-    await reportEngine(hass, true);
+  await waitForHass(getHass);
+  resendOnReconnect(getHass);
+  if (found || engineFound(getHass())) {
+    await send(getHass, true);
     return;
   }
-  await reportEngine(hass, false);
+  await send(getHass, false);
   // An engine that turns up later still clears the issue.
   await defined;
-  await reportEngine(getHass() ?? hass, true);
+  await send(getHass, true);
 }
 
 /** Test helper. */
 export function resetEngineReportForTests(): void {
   started = false;
+  lastReport = undefined;
 }

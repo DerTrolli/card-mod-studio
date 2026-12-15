@@ -255,6 +255,18 @@ the container, and run `integration_check.mjs` (`TOKENS_FILE=` for another
 rig): add the entry, change the options in Home Assistant's own dialog, and
 watch the Studio follow.
 
+Since 1.1.0 (#44) it also holds the Repairs issue `no_style_engine`: an
+admin's browser sends `card_mod_studio/engine_status` (admin-only, one
+boolean) from `src/utils/engine-check.ts` — "found" as soon as `card-mod` or
+`uix-node` is defined, "missing" only after 20 s without either on a page
+that loaded a dashboard, and again on every reconnect. A "found" wins over
+later "missing" reports until a restart or an entry reload; with `uix` loaded
+on the server the issue is never raised. `engine_check.mjs` checks it live:
+card-mod rig (card-mod's file answered with a 404, then loaded late; the
+My Home Assistant link steps run only when the rig has `my:` in its
+configuration.yaml) and `RIG=uix TOKENS_FILE=…` on the UIX rig. It needs the
+entry added (it reloads the entry between steps).
+
 ---
 
 ## Releasing

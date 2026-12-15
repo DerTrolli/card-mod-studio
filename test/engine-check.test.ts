@@ -34,10 +34,13 @@ let registry: Registry;
 
 const hassWith = (o: { admin?: boolean; components?: string[]; fail?: boolean } = {}) => {
   const sent: unknown[] = [];
+  const ready: Array<() => void> = [];
   const hass = {
     user: { is_admin: o.admin ?? true },
     config: { components: o.components ?? ['card_mod_studio'] },
+    reconnect: () => ready.forEach((cb) => cb()),
     connection: {
+      addEventListener: (ev: string, cb: () => void) => { if (ev === 'ready') ready.push(cb); },
       sendMessagePromise: vi.fn(async (m: unknown) => {
         sent.push(m);
         if (o.fail) throw { code: 'unknown_command' };
@@ -51,6 +54,7 @@ const hassWith = (o: { admin?: boolean; components?: string[]; fail?: boolean } 
 beforeEach(() => {
   saved = { customElements: g.customElements, window: g.window, document: g.document };
   registry = new Registry();
+  registry.define('hui-root', class {}); // a dashboard page, unless a test says otherwise
   g.customElements = registry;
   g.window = globalThis;
   g.document = { querySelector: () => null };
@@ -129,6 +133,33 @@ describe('startEngineReport', () => {
     await vi.advanceTimersByTimeAsync(20_000);
     await done;
     expect(sent).toEqual([{ type: 'card_mod_studio/engine_status', found: true }]);
+  });
+
+  it('a page without a dashboard never reports "missing"; once a dashboard loads, after the wait', async () => {
+    registry = new Registry();
+    g.customElements = registry;
+    const { hass, sent } = hassWith();
+    void startEngineReport(() => hass, 20_000);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(sent).toEqual([]);
+    registry.define('hui-root', class {});
+    await vi.advanceTimersByTimeAsync(19_000);
+    expect(sent).toEqual([]);
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(sent).toEqual([{ type: 'card_mod_studio/engine_status', found: false }]);
+  });
+
+  it('says it again when the connection comes back (Home Assistant restarted)', async () => {
+    const { hass, sent } = hassWith();
+    void startEngineReport(() => hass, 20_000);
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(sent).toHaveLength(1);
+    hass.reconnect();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sent).toEqual([
+      { type: 'card_mod_studio/engine_status', found: false },
+      { type: 'card_mod_studio/engine_status', found: false },
+    ]);
   });
 
   it('runs once per page', async () => {
