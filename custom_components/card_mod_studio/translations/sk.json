@@ -73,5 +73,11 @@
         "grey": "Sivá"
       }
     }
+  },
+  "issues": {
+    "no_style_engine": {
+      "title": "Card Style Studio potrebuje card-mod alebo UIX",
+      "description": "Card Style Studio zapisuje štýly vašich kariet, ale použiť ich musí card-mod alebo UIX a váš prehliadač nenašiel ani jeden z nich. Kým jeden z nich nenainštalujete, žiadny štýl, ktorý nastavíte, sa na vašich kartách neprejaví.\n\nNainštalujte [card-mod]({card_mod_url}) alebo [UIX]({uix_url}) a potom obnovte stránku. Táto správa zmizne, keď niektorý prehliadač jeden z nich nájde.\n\nPoznámka: browser_mod je iný doplnok a štýly nepoužíva."
+    }
   }
 }

@@ -73,5 +73,11 @@
         "grey": "Harmaa"
       }
     }
+  },
+  "issues": {
+    "no_style_engine": {
+      "title": "Card Style Studio tarvitsee card-modin tai UIX:n",
+      "description": "Card Style Studio kirjoittaa korttiesi tyylit, mutta card-modin tai UIX:n täytyy ottaa ne käyttöön, eikä selaimesi löytänyt kumpaakaan. Ennen kuin jompikumpi on asennettu, mikään tekemäsi tyyli ei näy korteissasi.\n\nAsenna [card-mod]({card_mod_url}) tai [UIX]({uix_url}) ja lataa sitten sivu uudelleen. Tämä ilmoitus poistuu, kun jokin selain löytää jommankumman niistä.\n\nHuom: browser_mod on eri lisäosa, eikä se ota tyylejä käyttöön."
+    }
   }
 }

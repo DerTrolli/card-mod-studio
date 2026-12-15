@@ -292,7 +292,10 @@ export const en = {
   'rows.iconDefault': 'Icon default color',
   'rows.textDefault': 'Text default color',
   // --- panel -----------------------------------------------------------------
-  'panel.noEngine': "card-mod/UIX not detected — install one of them first or styles won't apply.",
+  'panel.noEngine':
+    "Neither card-mod nor UIX is installed. The Studio writes your styles, but one of them has to apply them, so nothing shows on your cards yet. Install {cardMod} or {uix} ({compare}), then reload the page.",
+  'panel.noEngineCompare': 'which one?',
+  'panel.noEngineBrowserMod': "browser_mod is a different add-on: it doesn't apply styles.",
   'panel.uixOnlyMacros':
     "This card's styling uses UIX-only features (macros/billets, or $$/& selectors) and UIX isn't detected — it won't apply, and card-mod cannot run these features under any key. Reinstall UIX, or restyle this card manually.",
   'panel.uixOnlyCardAndRows': "This card's styling, and one or more entity rows, is only under uix: and UIX isn't detected — it won't apply.",

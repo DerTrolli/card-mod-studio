@@ -73,5 +73,11 @@
         "grey": "Szary"
       }
     }
+  },
+  "issues": {
+    "no_style_engine": {
+      "title": "Card Style Studio wymaga card-mod lub UIX",
+      "description": "Card Style Studio zapisuje style kart, ale stosuje je card-mod lub UIX, a Twoja przeglądarka nie znalazła żadnego z nich. Dopóki jedno z nich nie zostanie zainstalowane, nadane style nie będą widoczne na kartach.\n\nZainstaluj [card-mod]({card_mod_url}) lub [UIX]({uix_url}), a potem odśwież stronę. Ten komunikat zniknie, gdy dowolna przeglądarka znajdzie jedno z nich.\n\nUwaga: browser_mod to inny dodatek i nie stosuje stylów."
+    }
   }
 }

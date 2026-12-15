@@ -7,6 +7,8 @@
  *   2. Registers our Lit web components with the browser
  *   3. Starts the injection engine that patches the HA card editor
  *   4. Starts the Bubble Card repair (utils/bubble-heal.ts)
+ *   5. Tells the optional integration whether card-mod or UIX is there
+ *      (utils/engine-check.ts), for its Repairs issue
  *
  * To load this plugin in Home Assistant go to:
  *   Settings → Dashboards → ⋮ → Resources → + Add Resource
@@ -21,6 +23,7 @@ import { startInjector } from './editor/cms-injector.js';
 import { startSectionInjector } from './editor/cms-section-injector.js';
 import { isCardModInstalled, isUixInstalled } from './utils/dom-helpers.js';
 import { startBubbleHeal } from './utils/bubble-heal.js';
+import { startEngineReport } from './utils/engine-check.js';
 import type { CardModStudioMeta } from './types/index.js';
 
 declare const __APP_VERSION__: string;
@@ -55,6 +58,10 @@ if (window.cardModStudio) {
   } else {
     console.info('[Card Style Studio] card-mod detected ✓');
   }
+
+  // With the integration set up, an admin's browser reports what it found
+  // (a Repairs issue when neither engine is there, issue #44).
+  void startEngineReport();
 
   // Start the injection engine asynchronously.
   // It blocks internally until hui-dialog-edit-card is defined by HA.
