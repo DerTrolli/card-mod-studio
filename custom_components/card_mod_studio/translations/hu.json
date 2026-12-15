@@ -73,5 +73,11 @@
         "grey": "Szürke"
       }
     }
+  },
+  "issues": {
+    "no_style_engine": {
+      "title": "A Card Style Studio működéséhez card-mod vagy UIX szükséges",
+      "description": "A Card Style Studio megírja a kártyák stílusait, de érvényesíteni őket a card-mod vagy a UIX feladata, és a böngészője egyiket sem találta. Amíg valamelyiket nem telepíti, egyetlen beállított stílus sem jelenik meg a kártyáin.\n\nTelepítse a [card-mod]({card_mod_url}) vagy a [UIX]({uix_url}) bővítményt, majd töltse újra az oldalt. Ez az üzenet eltűnik, amint egy böngésző megtalálja valamelyiket.\n\nMegjegyzés: a browser_mod egy másik bővítmény, és nem érvényesít stílusokat."
+    }
   }
 }

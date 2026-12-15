@@ -63,3 +63,15 @@ DEFAULT_OPTIONS = {
     CONF_ON_COLOR: "default",
     CONF_OFF_COLOR: "default",
 }
+
+#: Repairs issue: neither card-mod nor UIX loaded in an admin's browser (#44).
+ISSUE_NO_ENGINE = "no_style_engine"
+
+#: Install links for the issue's text, via My Home Assistant: the Marketplace
+#: on Home Assistant 2026.11 and newer, HACS before. Keep in step with
+#: INSTALL_LINKS in src/utils/engine-check.ts.
+ENGINE_LINKS = {
+    "card_mod_url": "https://my.home-assistant.io/redirect/hacs_repository/?owner=thomasloven&repository=lovelace-card-mod&category=plugin",
+    "uix_url": "https://my.home-assistant.io/redirect/hacs_repository/?owner=Lint-Free-Technology&repository=uix&category=integration",
+}
+ENGINE_LEARN_MORE_URL = "https://github.com/DerTrolli/card-mod-studio/wiki/card-mod-vs-UIX"

@@ -73,5 +73,11 @@
         "grey": "회색"
       }
     }
+  },
+  "issues": {
+    "no_style_engine": {
+      "title": "Card Style Studio에 card-mod 또는 UIX가 필요합니다",
+      "description": "Card Style Studio는 카드 스타일을 작성하지만, 적용은 card-mod 또는 UIX가 해야 합니다. 그런데 브라우저에서 둘 다 찾지 못했습니다. 둘 중 하나를 설치하기 전까지는 지정한 스타일이 카드에 표시되지 않습니다.\n\n[card-mod]({card_mod_url}) 또는 [UIX]({uix_url})를 설치한 다음 페이지를 새로 고치세요. 어느 브라우저에서든 둘 중 하나를 찾으면 이 메시지는 사라집니다.\n\n참고: browser_mod는 다른 애드온이며 스타일을 적용하지 않습니다."
+    }
   }
 }

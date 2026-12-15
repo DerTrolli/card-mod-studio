@@ -47,7 +47,7 @@ All changes are serialised to `card_mod` YAML and saved with the card config thr
 
 ### UIX support
 
-[UIX](https://uix.lf.technology/) is a card-mod-derived Home Assistant integration built by card-mod's own current maintainer. It reads a `uix:` key in preference to `card_mod:`, but fully supports `card_mod:` as a fallback — so **Card Style Studio writes `card_mod:` by default even when UIX is installed**, and it just works. The only time it writes `uix:` instead is when UIX is detected and card-mod is not (UIX's own installer refuses to run alongside a `card-mod.js` resource, so this is the common "UIX-only" case). Either way, the panel reads back whichever of `uix:`/`card_mod:` is actually present — including cards you styled by hand — and the "not detected" warning only shows when neither engine is found.
+[UIX](https://uix.lf.technology/) is a card-mod-derived Home Assistant integration built by card-mod's own current maintainer. It reads a `uix:` key in preference to `card_mod:`, but fully supports `card_mod:` as a fallback — so **Card Style Studio writes `card_mod:` by default even when UIX is installed**, and it just works. The only time it writes `uix:` instead is when UIX is detected and card-mod is not (UIX's own installer refuses to run alongside a `card-mod.js` resource, so this is the common "UIX-only" case). Either way, the panel reads back whichever of `uix:`/`card_mod:` is actually present — including cards you styled by hand — and the "not detected" warning only shows when neither engine is found — with links to install either one (and, with the optional integration, a Repairs entry in Home Assistant's Settings, [#44](https://github.com/DerTrolli/card-mod-studio/issues/44)).
 
 If you switch back from UIX to card-mod-only, card-mod never reads `uix:` at all, so a card styled only under `uix:` would otherwise go silently unstyled. The panel warns about that specific card and offers a one-click "copy to `card_mod:`" fix for plain CSS. `uix:` blocks using UIX-only macros/billets get a clear incompatibility warning instead — card-mod can't run those under any key, so there's no fix to offer, just a heads-up.
 
@@ -320,7 +320,7 @@ Card Style Studio is in the **HACS default store** — no custom repository need
 1. Download `card-mod-studio.js` from the [latest release](../../releases/latest)
 2. Copy to `config/www/card-mod-studio.js` in your HA config directory
 3. Go to **Settings → Dashboards → ⋮ → Resources → + Add Resource**
-   - URL: `/local/card-mod-studio.js?v=1.0.0`
+   - URL: `/local/card-mod-studio.js?v=1.1.0`
    - Type: JavaScript Module
 4. Reload the browser (Ctrl+Shift+R)
 
@@ -538,6 +538,7 @@ tools/sandbox/              Real HA + real card-mod/UIX in Docker, Playwright
 | 34 | Threshold Colors text rules `is` / `is not` (states like `heating`, `docked`; text attributes), checked before number rules; also per entities row | ✅ v1.0.0 |
 | 35 | Text in every value condition (`is` / `is not`: Animation, Visual Filters, Border, icon size) and "A value matches" for Background and grayscale ([#42](https://github.com/DerTrolli/card-mod-studio/issues/42)); stored in fields older versions ignore | ✅ v1.0.0 |
 | 36 | Panel in Home Assistant's look: outlined modules with HA icons, tabs Style / Presets / Palette / Settings, a one-line summary on every closed module (styled cards open with their modules closed), "Apply when" for every condition, Advanced CSS always last | ✅ v1.0.0 |
+| 37 | Card-mod / UIX missing ([#44](https://github.com/DerTrolli/card-mod-studio/issues/44)): the panel's banner links to both in the Marketplace / HACS and says browser_mod is something else; with the integration, a Repairs entry under Settings → System → Repairs that clears itself | ✅ v1.1.0 |
 
 For everything after a given release, [`CHANGELOG.md`](CHANGELOG.md) has full
 detail and [`docs/ROADMAP.md`](docs/ROADMAP.md) has what's planned next.

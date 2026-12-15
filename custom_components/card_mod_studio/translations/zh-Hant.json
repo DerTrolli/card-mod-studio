@@ -73,5 +73,11 @@
         "grey": "灰色"
       }
     }
+  },
+  "issues": {
+    "no_style_engine": {
+      "title": "Card Style Studio 需要 card-mod 或 UIX",
+      "description": "Card Style Studio 會寫入您的面板樣式，但需要由 card-mod 或 UIX 來套用，而您的瀏覽器兩者都沒有找到。在安裝其中之一之前，您設定的任何樣式都不會顯示在面板上。\n\n請安裝 [card-mod]({card_mod_url}) 或 [UIX]({uix_url})，然後重新載入頁面。只要有瀏覽器找到其中之一，此訊息就會消失。\n\n注意：browser_mod 是另一個附加元件，它不會套用樣式。"
+    }
   }
 }

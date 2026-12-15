@@ -20,6 +20,7 @@ import type {
   EntitiesRowStyles,
 } from '../types/index.js';
 import { isCardModInstalled, isUixInstalled } from '../utils/dom-helpers.js';
+import { INSTALL_LINKS } from '../utils/engine-check.js';
 import { keepEnterInStudio } from '../utils/enter-guard.js';
 import {
   isUixOnlyStyle,
@@ -190,6 +191,10 @@ export class CmsPanel extends LitElement {
     this.addEventListener('take-over', this._onTakeOver as EventListener);
     this._cardModPresent = isCardModInstalled();
     this._uixPresent = isUixInstalled();
+    // card-mod loaded as a plain dashboard resource can define itself after
+    // the panel opens: the banners follow as soon as an engine turns up.
+    if (!this._cardModPresent) void customElements.whenDefined?.('card-mod').then(() => { this._cardModPresent = true; });
+    if (!this._uixPresent) void customElements.whenDefined?.('uix-node').then(() => { this._uixPresent = true; });
     // Load from localStorage immediately (sync); HA sync happens when hass arrives
     void loadPresets(undefined).then((p) => { this._presets = p; });
     void initPaletteCache(this.hass);
@@ -1157,6 +1162,11 @@ export class CmsPanel extends LitElement {
       border: 1px solid var(--warning-color, #ffa600);
     }
 
+    .warning-banner.no-engine { flex-wrap: nowrap; align-items: flex-start; }
+    .warning-banner .banner-text { flex: 1; min-width: 0; }
+    .warning-banner .banner-note { margin-top: 4px; opacity: 0.85; }
+    .warning-banner a { color: var(--primary-color, #03a9f4); font-weight: 500; }
+
     .btn-banner-action {
       padding: 5px 12px;
       margin-left: auto;
@@ -1523,8 +1533,18 @@ export class CmsPanel extends LitElement {
     // to card_mod" fix that can't actually work (card-mod isn't there to
     // read it either), and hide the fact that nothing renders regardless.
     if (!this._cardModPresent && !this._uixPresent) {
-      return html`<div class="warning-banner">
-        ${renderIcon('mdi:alert-outline')}${t('panel.noEngine')}
+      const link = (href: string, text: string) =>
+        html`<a href=${href} target="_blank" rel="noopener noreferrer">${text}</a>`;
+      return html`<div class="warning-banner no-engine" role="alert">
+        ${renderIcon('mdi:alert-outline')}
+        <div class="banner-text">
+          <div>${tParts('panel.noEngine', {
+            cardMod: link(INSTALL_LINKS.cardMod, 'card-mod'),
+            uix: link(INSTALL_LINKS.uix, 'UIX'),
+            compare: link(INSTALL_LINKS.compare, t('panel.noEngineCompare')),
+          })}</div>
+          <div class="banner-note">${t('panel.noEngineBrowserMod')}</div>
+        </div>
       </div>`;
     }
 

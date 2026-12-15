@@ -73,5 +73,11 @@
         "grey": "Grå"
       }
     }
+  },
+  "issues": {
+    "no_style_engine": {
+      "title": "Card Style Studio kræver card-mod eller UIX",
+      "description": "Card Style Studio skriver stilarterne til dine kort, men card-mod eller UIX skal anvende dem, og din browser fandt ingen af dem. Indtil et af dem er installeret, vises ingen af de stilarter, du laver, på dine kort.\n\nInstallér [card-mod]({card_mod_url}) eller [UIX]({uix_url}), og genindlæs derefter siden. Denne besked forsvinder, så snart en browser finder et af dem.\n\nBemærk: browser_mod er en anden tilføjelse og anvender ikke stilarter."
+    }
   }
 }

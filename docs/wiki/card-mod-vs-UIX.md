@@ -49,7 +49,7 @@ you're affected — or starting fresh — UIX is the safer choice.
 | card-mod only | `card_mod:` | The native key |
 | card-mod + UIX | `card_mod:` | UIX reads it fine; maximum portability |
 | UIX only | `uix:` | UIX's installer refuses to run alongside a `card-mod.js` resource, so this is the common UIX-only case |
-| neither | `card_mod:` (+ a warning banner) | Styles will be saved but nothing renders until an engine is installed |
+| neither | `card_mod:` (+ a warning banner with install links; with the [integration](Integration) also a Repairs entry) | Styles will be saved but nothing renders until an engine is installed |
 
 Either way, the panel **reads back whichever key is present** — including
 cards you styled by hand under the other key. If a card carries diverging

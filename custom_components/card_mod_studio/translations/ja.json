@@ -73,5 +73,11 @@
         "grey": "グレー"
       }
     }
+  },
+  "issues": {
+    "no_style_engine": {
+      "title": "Card Style Studio には card-mod または UIX が必要です",
+      "description": "Card Style Studio はカードのスタイルを書き込みますが、適用するには card-mod または UIX が必要です。しかし、お使いのブラウザーではどちらも見つかりませんでした。どちらかをインストールするまで、設定したスタイルはカードに表示されません。\n\n[card-mod]({card_mod_url}) または [UIX]({uix_url}) をインストールしてから、ページを再読み込みしてください。いずれかのブラウザーがどちらかを検出すると、このメッセージは消えます。\n\n注: browser_mod は別のアドオンで、スタイルは適用しません。"
+    }
   }
 }

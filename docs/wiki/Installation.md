@@ -16,7 +16,10 @@
   there); on older HA, HACS
 - **card-mod** or **UIX** installed and working — Card Style Studio *generates*
   the YAML; one of those two engines *applies* it. Without an engine, styles
-  are saved but nothing renders (the panel shows a warning banner in that case).
+  are saved but nothing renders. The panel then shows a warning with links to
+  install either one, and with the optional [integration](Integration) Home
+  Assistant lists it under Settings → System → Repairs. Note that
+  *browser_mod* is a different add-on: it doesn't apply styles.
   Which one to pick? See [card-mod vs UIX](card-mod-vs-UIX) — UIX is the
   actively developed engine, and a drop-in replacement for card-mod.
 

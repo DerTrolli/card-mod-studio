@@ -311,7 +311,9 @@ export const de: Record<MessageKey, string> = {
   'rows.textDefault': 'Standard-Textfarbe',
 
   // --- panel ----------------------------------------------------------------------------------------
-  'panel.noEngine': 'card-mod/UIX nicht gefunden — installiere zuerst eines davon, sonst werden keine Stile angewendet.',
+  'panel.noEngine': 'Weder card-mod noch UIX ist installiert. Das Studio schreibt deine Stile, aber eines der beiden muss sie anwenden, deshalb erscheint auf deinen Karten noch nichts. Installiere {cardMod} oder {uix} ({compare}) und lade dann die Seite neu.',
+  'panel.noEngineCompare': 'welches?',
+  'panel.noEngineBrowserMod': 'browser_mod ist ein anderes Add-on: Es wendet keine Stile an.',
   'panel.uixOnlyMacros':
     'Der Stil dieser Karte nutzt Funktionen, die es nur in UIX gibt (Makros/Billets oder $$/&-Selektoren), und UIX wurde nicht gefunden — er wird nicht angewendet, und card-mod kann diese Funktionen unter keinem Schlüssel ausführen. Installiere UIX erneut oder gestalte diese Karte von Hand neu.',
   'panel.uixOnlyCardAndRows':

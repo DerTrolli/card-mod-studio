@@ -88,7 +88,9 @@ apply instead. See [Advanced CSS](Advanced-CSS).
 
 - **Is card-mod or UIX actually installed and loading?** The Studio only
   *generates* YAML; an engine must apply it. The panel shows a warning
-  banner when it can't detect either.
+  banner with install links when it can't detect either (and, with the
+  [integration](Integration), so does Settings → System → Repairs).
+  browser_mod is a different add-on and doesn't apply styles.
 - **Styled under `uix:` but running card-mod?** card-mod never reads `uix:` —
   the panel warns about this per card and offers a one-click
   "Copy to card_mod" fix. See [card-mod vs UIX](card-mod-vs-UIX).

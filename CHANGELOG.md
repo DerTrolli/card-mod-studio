@@ -5,6 +5,52 @@ All notable changes to Card-Mod Studio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] — 2026-12-15
+
+### Added
+
+- **Card-mod or UIX missing: a clear message with install links**
+  ([#44](https://github.com/DerTrolli/card-mod-studio/issues/44)). The Studio
+  only writes the styles; card-mod or UIX applies them, so without one of
+  them nothing shows on the cards, and that was easy to miss (or to mix up
+  with browser_mod).
+  - The panel's banner now says what is missing and why nothing shows, with
+    links that open card-mod and UIX in the Marketplace (HA 2026.11 and
+    newer) or HACS, a "which one?" link to [card-mod vs
+    UIX](https://github.com/DerTrolli/card-mod-studio/wiki/card-mod-vs-UIX),
+    and a note that browser_mod is a different add-on. It goes away by
+    itself when card-mod loads after the panel opened (card-mod added as a
+    plain dashboard resource can).
+  - With the optional [integration](https://github.com/DerTrolli/card-mod-studio/wiki/Integration)
+    set up, Home Assistant also shows it under **Settings → System →
+    Repairs**: an administrator's browser tells the integration what it
+    found once the page has settled (20 seconds without card-mod or UIX),
+    and the Repairs entry ("Card Style Studio needs card-mod or UIX", with
+    the same links) clears itself as soon as a browser finds one. With UIX
+    loaded on the server it never appears. Only the browser can tell
+    whether card-mod loaded: it has no server side, and it can be a
+    dashboard resource or a `frontend: extra_module_url`.
+  - Translated into the same 22 languages. An integration from 1.0.0 with
+    this Studio, or the other way round, simply doesn't show the Repairs
+    entry; nothing else changes.
+  - It doesn't come and go between browsers: once a browser has found
+    card-mod or UIX, a "missing" from another one (a failed download, an old
+    page on a wall tablet) is ignored until Home Assistant restarts. After a
+    restart, open pages report again when they reconnect.
+
+### Verified
+
+On Home Assistant 2026.11.0 (`tools/sandbox/harness/engine_check.mjs`):
+with card-mod 4.2.1 9/9 (card-mod's file blocked: the Repairs entry
+appears after the wait and not before, shows both links and the
+browser_mod note, the panel banner has the three links; card-mod loaded
+5 seconds late: only a "found" report, banner and entry go away; after a
+"found", a "missing" raises nothing; the install links open card-mod's and
+UIX's Marketplace pages, which the test rig can't fill in because it can't
+reach the store catalog); with UIX 9.0.0 2/2 (nothing raised, even by a
+forced "missing" report). A tab left open over a Home Assistant restart
+reported again on reconnect. Unit tests, typecheck and build pass.
+
 ## [1.0.0] — 2026-11-22
 
 Card Style Studio 1.0: the first stable release. Every condition that
@@ -2218,6 +2264,7 @@ documentation. No new features.
 Earlier version history (Phases 1–6) is documented in
 [`README.md`](README.md#implementation-status) and the files under `docs/`.
 
+[1.1.0]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.1.0
 [1.0.0]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.0.0
 [1.0.0-beta.2]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.0.0-beta.2
 [1.0.0-beta.1]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.0.0-beta.1
