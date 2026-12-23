@@ -29,6 +29,7 @@ beforeAll(async () => {
   setLanguageSetting('de');
   await import('../src/editor/cms-panel.js');
   await import('../src/editor/cms-tab.js');
+  await import('../src/editor/cms-view-panel.js');
 });
 
 afterAll(() => {
@@ -124,6 +125,8 @@ describe('every visible text is translatable', () => {
     ['heading', 'cms-heading-style-module', { state: { ...BLANK.headingStyle, enabled: true, fontFamily: 'Comic' } }],
     ['heading set', 'cms-heading-style-module', { state: { ...BLANK.headingStyle, enabled: true, fontSize: 20, iconSize: 20 }, headingStyle: 'subtitle' }],
     ['advanced', 'cms-advanced-module', { state: { rawCss: 'ha-card {' }, open: true, pierced: [{ key: 'ha-gauge$', value: 'x' }] }],
+    ['view icon', 'cms-view-panel', { config: { icon: 'mdi:x', card_style_studio: { view_icon: { entity: 'light.a', rules: [{ operator: 'is', value: 'on', color: 'red' }, { operator: '<', value: 5, color: 'red', blink: 'fast' }] } } }, views: [{ card_style_studio: { view_icon: { entity: 'light.a', rules: [{ operator: 'is', value: 'on' }] } } }], viewIndex: 1, hass }],
+    ['view icon empty', 'cms-view-panel', { config: {}, hass }],
     ['palette', 'cms-palette-manager', { _open: true }],
     ['settings', 'cms-settings', { _open: true }],
     ['preset manager', 'cms-preset-manager', { _open: true, presets: [{ name: 'Warm', state: {} }, { name: 'Cool', state: {} }], cardState: {}, _armed: 'Cool', _renameError: 'x', _exportText: '{}', _exportNote: 'x', _pasteNote: 'x' }],

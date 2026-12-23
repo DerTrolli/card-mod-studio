@@ -2,13 +2,14 @@
  * card-mod-studio.ts — Plugin entry point.
  *
  * This file is the single module that Home Assistant loads as a Lovelace resource.
- * It does four things:
+ * It does six things:
  *   1. Guards against being loaded twice (e.g. with different ?v= cache-busters)
  *   2. Registers our Lit web components with the browser
  *   3. Starts the injection engine that patches the HA card editor
  *   4. Starts the Bubble Card repair (utils/bubble-heal.ts)
  *   5. Tells the optional integration whether card-mod or UIX is there
  *      (utils/engine-check.ts), for its Repairs issue
+ *   6. Styles the view icons in the dashboard header (utils/view-icon.ts)
  *
  * To load this plugin in Home Assistant go to:
  *   Settings → Dashboards → ⋮ → Resources → + Add Resource
@@ -21,6 +22,8 @@ import './editor/cms-tab.js';
 import './components/cms-color-picker.js';
 import { startInjector } from './editor/cms-injector.js';
 import { startSectionInjector } from './editor/cms-section-injector.js';
+import { startViewInjector } from './editor/cms-view-injector.js';
+import { startViewIcons } from './utils/view-icon.js';
 import { isCardModInstalled, isUixInstalled } from './utils/dom-helpers.js';
 import { startBubbleHeal } from './utils/bubble-heal.js';
 import { startEngineReport } from './utils/engine-check.js';
@@ -80,6 +83,13 @@ if (window.cardModStudio) {
   // Sections views' "Section configuration" dialog (defined lazily by HA).
   startSectionInjector().catch((err: unknown) => {
     console.error('[Card Style Studio] Section-dialog injection failed:', err);
+  });
+  // The "Edit view" dialog, and the view icons it styles in the header (#46).
+  startViewInjector().catch((err: unknown) => {
+    console.error('[Card Style Studio] View-dialog injection failed:', err);
+  });
+  startViewIcons().catch((err: unknown) => {
+    console.error('[Card Style Studio] View icons could not be started:', err);
   });
   // Bubble cards whose style engine attached before the card was ready
   // (a card-mod / UIX race with Bubble Card) get their style back.

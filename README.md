@@ -189,6 +189,7 @@ An optional **Card Style Studio integration** adds an entry under **Settings →
 - **Five more controls**, measured: Font → Text color and Threshold → Text Color on the alarm panel (its title) and picture-elements (its labels); Animation on the heading card (without Glow, Spin and Gradient Shift).
 - **"Let this module take over"**: when hand-written CSS overrides a module, one button removes exactly the overriding declarations — after showing which.
 - **Sections**: the Style button in Home Assistant's Section configuration dialog (HA 2026.11) — every card in the section gets its own styling section; Advanced CSS styles the section itself with `:host { … }`.
+- **View icons** (1.2.0): the Style button in Home Assistant's "Edit view" dialog — color and blink the view's icon in the dashboard header by an entity's state ([how it works](https://github.com/DerTrolli/card-mod-studio/wiki/View-Icons)).
 - **Phones**: the live preview is pinned at the top while you scroll the controls (Hide/Show).
 - **Settings** shows which key is written (`uix:` with UIX installed, else `card_mod:`) and whether the optional integration is installed.
 - **New name: Card Style Studio** (formerly Card-Mod Studio), see below.
@@ -320,7 +321,7 @@ Card Style Studio is in the **HACS default store** — no custom repository need
 1. Download `card-mod-studio.js` from the [latest release](../../releases/latest)
 2. Copy to `config/www/card-mod-studio.js` in your HA config directory
 3. Go to **Settings → Dashboards → ⋮ → Resources → + Add Resource**
-   - URL: `/local/card-mod-studio.js?v=1.1.1`
+   - URL: `/local/card-mod-studio.js?v=1.2.0`
    - Type: JavaScript Module
 4. Reload the browser (Ctrl+Shift+R)
 
@@ -539,6 +540,7 @@ tools/sandbox/              Real HA + real card-mod/UIX in Docker, Playwright
 | 35 | Text in every value condition (`is` / `is not`: Animation, Visual Filters, Border, icon size) and "A value matches" for Background and grayscale ([#42](https://github.com/DerTrolli/card-mod-studio/issues/42)); stored in fields older versions ignore | ✅ v1.0.0 |
 | 36 | Panel in Home Assistant's look: outlined modules with HA icons, tabs Style / Presets / Palette / Settings, a one-line summary on every closed module (styled cards open with their modules closed), "Apply when" for every condition, Advanced CSS always last | ✅ v1.0.0 |
 | 37 | Card-mod / UIX missing ([#44](https://github.com/DerTrolli/card-mod-studio/issues/44)): the panel's banner links to both in the Marketplace / HACS and says browser_mod is something else; with the integration, a Repairs entry under Settings → System → Repairs that clears itself | ✅ v1.1.0 |
+| 38 | View icons ([#46](https://github.com/DerTrolli/card-mod-studio/issues/46)): the icons in the dashboard header change color and blink by an entity's state, set up with the Style button in the "Edit view" dialog; applied by the Studio itself, with or without card-mod / UIX | ✅ v1.2.0 |
 
 For everything after a given release, [`CHANGELOG.md`](CHANGELOG.md) has full
 detail and [`docs/ROADMAP.md`](docs/ROADMAP.md) has what's planned next.

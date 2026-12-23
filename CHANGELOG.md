@@ -5,7 +5,28 @@ All notable changes to Card-Mod Studio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.1] — 2026-12-15
+## [1.2.0] — 2026-12-23
+
+### Added
+
+- **View icons: color and blinking by state**
+  ([#46](https://github.com/DerTrolli/card-mod-studio/issues/46)). The icons in the
+  dashboard's header, one per view, can show how things are: green, orange,
+  blinking red. In the "Edit view" dialog there is now a **Style** button:
+  pick an entity (or one of its attributes) and add rules with a color and a
+  blink speed each, for texts (`is error`) and numbers (`< 20`).
+  - *Copy rules from* takes over the rules of another view; only the entity
+    differs.
+  - Icons with the same speed blink together. With the browser set to reduced
+    motion, only the color shows.
+  - An unavailable or unknown entity leaves the icon as it is, unless a rule
+    matches that text.
+  - Neither card-mod nor UIX reads a style from a view (they style the header
+    through themes only), so the Studio applies this itself: **it needs the
+    Studio to stay installed**, unlike card styles. It needs neither engine,
+    and wins over a theme's `card-mod-root` on the views that have rules.
+  - Stored in the view as `card_style_studio: { view_icon: … }`, also usable
+    in YAML dashboards. See [View Icons](https://github.com/DerTrolli/card-mod-studio/wiki/View-Icons).
 
 ### Fixed
 
@@ -27,6 +48,12 @@ longer fails a page load where the style engine waits for Home Assistant's
 theme setting after the Studio's repair ran (the engine's known limitation
 from 1.0.0, not the Studio; a save on such a page is repeated). Unit tests,
 typecheck and build pass.
+
+View icons, on the same two rigs, through the real dialog: colors and blinking
+follow the state live on active, inactive, title-only and icon-with-title
+tabs; icons that start at different times blink in step; a theme's rules keep
+working on other views; saving, reopening, YAML mode, removing, new views and
+sections views work. Not tested on Home Assistant before 2026.11.
 
 ## [1.1.0] — 2026-12-15
 
@@ -2287,7 +2314,7 @@ documentation. No new features.
 Earlier version history (Phases 1–6) is documented in
 [`README.md`](README.md#implementation-status) and the files under `docs/`.
 
-[1.1.1]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.1.1
+[1.2.0]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.2.0
 [1.1.0]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.1.0
 [1.0.0]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.0.0
 [1.0.0-beta.2]: https://github.com/dertrolli/card-mod-studio/releases/tag/v1.0.0-beta.2
