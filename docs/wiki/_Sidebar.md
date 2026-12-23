@@ -8,6 +8,7 @@
 **Style modules**
 - [Icon & Accent Color](Icon-Color-and-Accent-Color)
 - [Threshold Colors](Threshold-Colors)
+- [View Icons](View-Icons)
 - [Font & Text](Font-and-Text)
 - [Background, Filters, Animation, Border](Background-Filters-Animation-Border)
 - [Advanced CSS](Advanced-CSS)

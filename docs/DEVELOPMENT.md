@@ -605,10 +605,32 @@ its first run:
 
 This is an internal HA element name. If HA renames it:
 1. The warning `Could not find ha-button[slot=secondaryAction]` will appear
-   in the console
+   in the console (once per page, when a card dialog opens; a closed dialog
+   renders nothing and is skipped — before 1.2.0 that gave a false warning
+   on every close)
 2. Update the constant `HA_DIALOG_ELEMENT` in `src/utils/dom-helpers.ts`
 3. Update the `SECONDARY_ACTION_SELECTOR` and panel-host lookup in
    `src/editor/cms-injector.ts`
+
+### View icons (hui-root and hui-dialog-edit-view)
+
+Since 1.2.0 (#46). Both engines style `hui-root` from themes only, so
+`src/utils/view-icon.ts` does it without them: it wraps `hui-root`'s `updated`
+(called on every state change), finds the tabs (`TAB_SELECTOR`) by their
+`panel` index, and writes inline `!important` styles, only when the result
+changed. A template through the engines' `applyToElement` works too (probed on
+both rigs); this way needs no engine and no template subscription, and an
+unavailable sensor isn't read as 0. Blinks stay in step because every one's
+`startTime` is set to 0 on `animationstart` (browsers without the Web
+Animations API blink unsynchronised).
+
+`hui-dialog-edit-view` has no editor column: its body is one bare element
+under `ha-dialog`, swapped per tab, so the panel is appended to `ha-dialog`
+and an attribute plus one style rule hide the body. Edits go through
+`_viewConfigChanged({ detail: { config } })`. If Home Assistant renames any of
+this, the Style button or the icon styles are missing; nothing else breaks.
+`view_icon_check.mjs` checks all of it live (both rigs, `SHOTS=<folder>` for
+screenshots).
 
 ### Shadow DOM selectors
 

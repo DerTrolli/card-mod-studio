@@ -27,6 +27,7 @@ through HA's normal save flow.
 **Style modules**
 - [Icon Color & Accent Color](Icon-Color-and-Accent-Color)
 - [Threshold Colors](Threshold-Colors) — rules, Fade mode, attributes, multi-property
+- [View Icons](View-Icons) — color and blink the icons in the dashboard header by state
 - [Font & Text](Font-and-Text) — Font module, Heading Style, per-card details
 - [Background, Filters, Animation & Border](Background-Filters-Animation-Border)
 - [Advanced CSS](Advanced-CSS) — the escape hatch, and what's always preserved

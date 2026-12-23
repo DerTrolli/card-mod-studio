@@ -487,6 +487,22 @@ export const en = {
   'settings.siteManaged': 'Your administrator sets defaults for everyone (Settings → Devices & services → Card Style Studio). Your own choices here come first.',
   'settings.integrationHint': 'Defaults for everyone (language, the question, ON/OFF colors) can be set on Home Assistant\'s Settings page with the optional Card Style Studio integration — {link}.',
   'settings.integrationLink': 'how to install it',
+  // View icons in the dashboard header (#46)
+  'viewIcon.title': 'View icon',
+  'viewIcon.intro': 'Color this view\'s icon in the dashboard header, and let it blink, depending on an entity.',
+  'viewIcon.titleInstead': 'This view has no icon, so its title is styled instead.',
+  'viewIcon.copyFrom': 'Copy rules from',
+  'viewIcon.pickView': 'Choose a view…',
+  'viewIcon.unnamed': 'View {n}',
+  'viewIcon.blinkN': 'Rule {n} blinking',
+  'viewIcon.blinkDefault': 'Default blinking',
+  'viewIcon.blinkNone': 'No blinking',
+  'viewIcon.blinkSlow': 'Blink slowly',
+  'viewIcon.blinkNormal': 'Blink',
+  'viewIcon.blinkFast': 'Blink fast',
+  'viewIcon.unavailable': 'While the entity is unavailable or unknown, the icon keeps its normal look, unless a rule matches that text.',
+  'viewIcon.studioNeeded': 'Card Style Studio applies this itself: card-mod and UIX can only style view icons through a theme.',
+  'viewIcon.remove': 'Remove view icon style',
 } as const;
 
 export type MessageKey = keyof typeof en;
