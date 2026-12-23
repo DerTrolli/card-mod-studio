@@ -618,9 +618,11 @@ Since 1.2.0 (#46). Both engines style `hui-root` from themes only, so
 `src/utils/view-icon.ts` does it without them: it wraps `hui-root`'s `updated`
 (called on every state change), finds the tabs (`TAB_SELECTOR`) by their
 `panel` index, and writes inline `!important` styles, only when the result
-changed. Why not a template through `applyToElement`: a `now()`-based delay to
-keep blinks in step shifts running animations and re-renders every minute.
-Instead every blink's `startTime` is set to 0 on `animationstart`.
+changed. A template through the engines' `applyToElement` works too (probed on
+both rigs); this way needs no engine and no template subscription, and an
+unavailable sensor isn't read as 0. Blinks stay in step because every one's
+`startTime` is set to 0 on `animationstart` (browsers without the Web
+Animations API blink unsynchronised).
 
 `hui-dialog-edit-view` has no editor column: its body is one bare element
 under `ha-dialog`, swapped per tab, so the panel is appended to `ha-dialog`

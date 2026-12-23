@@ -103,7 +103,7 @@ class El {
 function header(views: unknown[], tabs: El[]) {
   const added: unknown[] = [];
   vi.stubGlobal('document', { createElement: () => ({}) });
-  const root = { added, appendChild: (n: unknown) => added.push(n), addEventListener: vi.fn(), querySelectorAll: () => tabs };
+  const root = { added, appendChild: (n: unknown) => added.push(n), addEventListener: vi.fn(), querySelector: () => added[0] ?? null, querySelectorAll: () => tabs };
   return { shadowRoot: root, lovelace: { config: { views } }, hass: hass({ 'input_select.battery': 'error' }) };
 }
 type Root = Parameters<typeof applyViewIcons>[0];
@@ -126,6 +126,14 @@ describe('applying to the header', () => {
     applyViewIcons(h as unknown as Root);
     expect(icon.props.size).toBe(0);
     expect(h.shadowRoot.added).toHaveLength(1);
+  });
+
+  it('a rule without blinking also stops a blinking theme', () => {
+    const icon = new El();
+    const h = header([STATUS], [new El('0', icon)]);
+    h.hass = hass({ 'input_select.battery': 'warning' });
+    applyViewIcons(h as unknown as Root);
+    expect(icon.props.get('animation')).toBe('none !important');
   });
 
   it('follows the views when they are reordered or lose their rules', () => {

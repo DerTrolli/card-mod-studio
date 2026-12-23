@@ -229,7 +229,7 @@ export class CmsViewPanel extends LitElement {
           label=${t('threshold.ruleColor', { n })}
           compact
           .value=${rule.color}
-          @color-changed=${(e: CustomEvent) => this._setRule(index, { ...rule, color: e.detail.value })}
+          @color-changed=${(e: CustomEvent<{ value: string }>) => this._setRule(index, { ...rule, color: e.detail.value })}
         ></cms-color-picker>
         ${this._renderBlink(rule.blink, t('viewIcon.blinkN', { n }), (blink) => this._setRule(index, { ...rule, blink }))}
         ${this._renderPreview({ color: rule.color, blink: rule.blink ?? 'none' })}
@@ -243,7 +243,7 @@ export class CmsViewPanel extends LitElement {
   }
 
   private _renderAttribute(s: ViewIconConfig) {
-    const attrs = (this.hass?.states?.[s.entity]?.attributes ?? {}) as Record<string, unknown>;
+    const attrs = (this.hass?.states?.[s.entity]?.attributes ?? {});
     const names = Object.keys(attrs).filter((k) => ['string', 'number', 'boolean'].includes(typeof attrs[k]));
     if (s.attribute && !names.includes(s.attribute)) names.unshift(s.attribute);
     if (!names.length) return nothing;
@@ -271,7 +271,7 @@ export class CmsViewPanel extends LitElement {
       <div class="control-row">
         <span class="control-label" id="lbl-copy-from">${t('viewIcon.copyFrom')}</span>
         <div class="control-right">
-          <select class="copy-from" aria-labelledby="lbl-copy-from" @change=${this._copyFrom}>
+          <select class="copy-from" aria-labelledby="lbl-copy-from" @change=${(e: Event) => this._copyFrom(e)}>
             <option value="">${t('viewIcon.pickView')}</option>
             ${sources.map((s) => html`<option value=${String(s.index)}>${s.name}</option>`)}
           </select>
@@ -309,7 +309,7 @@ export class CmsViewPanel extends LitElement {
           <div class="rules-container">
             <span class="rules-label">${t('threshold.rulesLabel')}</span>
             ${s.rules.map((rule, i) => this._renderRule(rule, i))}
-            <button class="add-btn" @click=${this._addRule}>${t('threshold.addRule')}</button>
+            <button class="add-btn" @click=${() => this._addRule()}>${t('threshold.addRule')}</button>
           </div>
           ${s.rules.length
             ? html`
@@ -321,7 +321,7 @@ export class CmsViewPanel extends LitElement {
                     compact
                     clearable
                     .value=${s.default_color ?? ''}
-                    @color-changed=${(e: CustomEvent) => this._set({ default_color: e.detail.value })}
+                    @color-changed=${(e: CustomEvent<{ value: string }>) => this._set({ default_color: e.detail.value })}
                   ></cms-color-picker>
                   ${this._renderBlink(s.default_blink, t('viewIcon.blinkDefault'), (b) => this._set({ default_blink: b }))}
                   ${this._renderPreview({ color: s.default_color ?? '', blink: s.default_blink ?? 'none' })}

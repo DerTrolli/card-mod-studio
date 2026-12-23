@@ -26,7 +26,7 @@ import { rawRuleValue } from './threshold-rules.js';
 import { animationName } from './studio-names.js';
 
 export const VIEW_KEY = 'card_style_studio';
-export const HUI_ROOT_ELEMENT = 'hui-root' as const;
+export const HUI_ROOT_ELEMENT = 'hui-root';
 
 export type Blink = 'none' | 'slow' | 'normal' | 'fast';
 /** Seconds per blink. Each divides the next, so different speeds line up. */
@@ -112,7 +112,8 @@ export function withViewIcon(view: ViewConfig, config: ViewIconConfig | null): V
       entity,
       ...(attribute ? { attribute } : {}),
       rules: rules.map((rule) => {
-        const { id: _id, blink, color, ...rest } = rule;
+        const { blink, color, ...rest } = rule;
+        delete (rest as Partial<ViewIconRule>).id;
         return { ...rest, ...(color ? { color } : {}), ...(blink && blink !== 'none' ? { blink } : {}) };
       }),
       ...(default_color ? { default_color } : {}),
@@ -198,24 +199,34 @@ function setLook(el: HTMLElement, look: IconLook | null): void {
   const set = (prop: string, value: string) =>
     value ? el.style.setProperty(prop, value, 'important') : el.style.removeProperty(prop);
   set('color', look?.color ?? '');
-  set('animation', blinkAnimation(look?.blink));
+  // A rule without blinking also stops a theme's.
+  set('animation', look ? blinkAnimation(look.blink) || 'none' : '');
 }
 
 function prepare(root: ShadowRoot): void {
-  if (prepared.has(root)) return;
+  if (!prepared.has(root)) root.addEventListener('animationstart', syncBlink);
   prepared.add(root);
+  if (root.querySelector(`#${STYLE_ID}`)) return;
   const style = document.createElement('style');
   style.id = STYLE_ID;
   style.textContent = BLINK_KEYFRAMES;
   root.appendChild(style);
-  root.addEventListener('animationstart', syncBlink);
+}
+
+/** The views' rules, read once per saved dashboard config. */
+const configsOf = new WeakMap<object, Array<ViewIconConfig | null>>();
+function readViews(views: unknown[] | undefined): Array<ViewIconConfig | null> {
+  if (!views) return [];
+  let configs = configsOf.get(views);
+  if (!configs) configsOf.set(views, (configs = views.map(readViewIcon)));
+  return configs;
 }
 
 /** Brings every view tab of the header in line with its rules. */
 export function applyViewIcons(huiRoot: HuiRoot): void {
   const root = huiRoot.shadowRoot;
   if (!root) return;
-  const configs = (huiRoot.lovelace?.config?.views ?? []).map(readViewIcon);
+  const configs = readViews(huiRoot.lovelace?.config?.views);
   if (configs.some(Boolean)) prepare(root);
   else if (!prepared.has(root)) return; // never used on this dashboard
   root.querySelectorAll<HTMLElement>(TAB_SELECTOR).forEach((tab, i) => {

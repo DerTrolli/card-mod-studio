@@ -18,7 +18,7 @@ import { languageOfHass, setHomeAssistantLanguage } from '../i18n/index.js';
 import { initSettings } from '../utils/settings-storage.js';
 import './cms-view-panel.js';
 
-export const HA_VIEW_DIALOG_ELEMENT = 'hui-dialog-edit-view' as const;
+export const HA_VIEW_DIALOG_ELEMENT = 'hui-dialog-edit-view';
 
 const BUTTON_ATTR = 'data-cms-injected';
 const PANEL_ID = 'cms-view-panel';

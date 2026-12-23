@@ -83,6 +83,24 @@ try {
   await until(async () => (await tab('home')).color === BLUE);
   check('a theme keeps styling other views; the Studio wins on its own', (await tab('home')).color === BLUE && (await tab('one')).color === RED && (await tab('one')).anim === 2000);
   await shot('header');
+  // The other way round: the theme blinks, the matching rule doesn't.
+  await page.evaluate(async ({ tag }) => {
+    const find = (r) => { for (const e of r.querySelectorAll('*')) { if (e.localName === 'hui-root') return e; const x = e.shadowRoot && find(e.shadowRoot); if (x) return x; } return null; };
+    await customElements.get(tag).applyToElement(find(document), 'qa-theme', { style: '@keyframes qa { 50% { opacity: 0 } } ha-tab-group-tab ha-icon { animation: qa 1s infinite !important; }' });
+  }, { tag: RIG === 'uix' ? 'uix-node' : 'card-mod' });
+  await service('light', 'turn_off', { entity_id: L });
+  const anim = (path) => page.locator(`hui-root ha-tab-group-tab[data-path="${path}"] ha-icon`).evaluate((e) => getComputedStyle(e).animationName);
+  await until(async () => (await anim('home')) === 'qa' && (await tab('one')).color === GREEN);
+  check('a rule without blinking stops a blinking theme', (await anim('home')) === 'qa' && (await anim('one')) === 'none', `${await anim('home')} ${await anim('one')}`);
+
+  // Without card-mod and UIX.
+  const engines = /card-mod\.js|uix\.js/i;
+  await page.route(engines, (r) => r.fulfill({ status: 404, body: '' }));
+  await load('one');
+  await service('light', 'turn_on', { entity_id: L });
+  await until(async () => (await tab('one')).anim === 2000);
+  check('works without card-mod and UIX', (await page.evaluate(() => !customElements.get('card-mod') && !customElements.get('uix-node'))) && (await tab('one')).color === RED && (await tab('one')).anim === 2000);
+  await page.unroute(engines);
 
   // --- the dialog -----------------------------------------------------------
   await service('light', 'turn_off', { entity_id: [L, L2] });

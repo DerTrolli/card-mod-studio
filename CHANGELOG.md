@@ -52,7 +52,7 @@ typecheck and build pass.
 View icons, on the same two rigs, through the real dialog: colors and blinking
 follow the state live on active, inactive, title-only and icon-with-title
 tabs; icons that start at different times blink in step; a theme's rules keep
-working on other views; saving, reopening, YAML mode, removing, new views and
+working on other views; it works with both engines blocked; saving, reopening, YAML mode, removing, new views and
 sections views work. Not tested on Home Assistant before 2026.11.
 
 ## [1.1.0] — 2026-12-15
